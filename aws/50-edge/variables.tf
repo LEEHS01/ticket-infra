@@ -4,16 +4,18 @@ variable "domain" {
 }
 
 variable "azure_appgw_ip" {
-  description = "Azure Application Gateway의 공인 IP. 장애 조치 때 DNS가 이 주소로 바뀐다"
+  description = "Azure Application Gateway의 공인 IP. 장애 조치 때 DNS가 이 주소로 바뀐다. 비워 두면 보조 레코드를 만들지 않는다 (Azure가 준비되기 전)"
   type        = string
+  default     = null
 
   validation {
-    condition     = can(cidrhost("${var.azure_appgw_ip}/32", 0))
+    condition     = var.azure_appgw_ip == null || can(cidrhost("${var.azure_appgw_ip}/32", 0))
     error_message = "IPv4 주소 하나를 넣는다. 예: 20.200.1.20"
   }
 }
 
 variable "alert_email" {
-  description = "리전 장애 알림을 받을 이메일. apply 뒤 받은 편지함에서 구독 확인을 눌러야 한다"
+  description = "리전 장애 알림을 받을 이메일. apply 뒤 받은 편지함에서 구독 확인을 눌러야 한다. 비워 두면 구독을 만들지 않는다"
   type        = string
+  default     = null
 }

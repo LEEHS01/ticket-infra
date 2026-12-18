@@ -65,12 +65,22 @@ locals {
   cloudwatch_observability = {
     name            = "amazon-cloudwatch-observability"
     service_account = "cloudwatch-agent"
-    role_arn        = data.terraform_remote_state.iam.outputs.iamrole["cloudwatch-agent"].arn
+
+    # 기본값은 모든 파드에 추적 에이전트(Application Signals)를 자동으로 끼워 넣는다.
+    # 앱 파드의 메모리 한도(512Mi)를 잡아먹고 X-Ray 권한 오류 로그가 쌓이므로 끈다. 노드·파드 지표와 로그 수집은 그대로다
+    configuration_values = jsonencode({
+      applicationSignals = { enabled = false }
+      manager            = { applicationSignals = { autoMonitor = { monitorAllServices = false } } }
+    })
+    role_arn = data.terraform_remote_state.iam.outputs.iamrole["cloudwatch-agent"].arn
   }
 
   # 콘솔과 kubectl로 클러스터 안을 조회만 하는 사람 (IAM 사용자 이름). 비밀 값은 볼 수 없다.
   # 만들고 고치는 일은 terraform-apply 역할로 한다
-  viewer_users = ["kdt13", "HKY", "LHS", "JJY", "HSM", "YYM"]
+  viewer_users = ["HKY", "LHS", "JJY", "HSM", "YYM"]
+
+  # 클러스터 관리자 (IAM 사용자 이름). 팀장 계정으로 배포와 점검을 한다
+  admin_users = ["kdt13"]
 
   # 파드 ↔ IAM 역할 연결 (EKS Pod Identity)
   pod_identity = {

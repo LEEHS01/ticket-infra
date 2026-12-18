@@ -12,6 +12,7 @@ resource "aws_sns_topic" "region_down" {
 
 resource "aws_sns_topic_subscription" "region_down_email" {
   provider = aws.virginia
+  count    = var.alert_email == null ? 0 : 1
 
   topic_arn = aws_sns_topic.region_down.arn
   protocol  = "email"

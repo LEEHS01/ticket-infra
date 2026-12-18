@@ -56,6 +56,8 @@ resource "aws_route53_record" "service_primary" {
 # 보조: Azure Application Gateway 공인 IP. 주 레코드의 상태 확인이 실패하면 이 값이 응답으로 나간다.
 # DNS만 바뀐다. Azure 쪽 확장(노드, 파드, MySQL 승격)은 따로 진행한다
 resource "aws_route53_record" "service_secondary" {
+  count = var.azure_appgw_ip == null ? 0 : 1
+
   zone_id = aws_route53_zone.this.zone_id
   name    = local.fqdn.service
   type    = "A"
