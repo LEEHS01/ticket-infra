@@ -29,3 +29,7 @@ kubeconfig*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Lambda 코드 묶음 (terraform이 만든다)
+.build/
+__pycache__/
