@@ -77,12 +77,13 @@ locals {
 
   # 콘솔과 kubectl로 클러스터 안을 조회만 하는 사람 (IAM 사용자 이름). 비밀 값은 볼 수 없다.
   # 만들고 고치는 일은 terraform-apply 역할로 한다
-  viewer_users = ["HKY", "LHS", "JJY", "HSM", "YYM"]
+  viewer_users = ["HKY", "LHS", "YYM"]
 
   # 클러스터 관리자로 추가할 IAM 사용자 이름.
   # 클러스터를 만든(apply 한) 주체는 EKS가 관리자로 자동 등록하므로 여기에 넣지 않는다. 넣으면 "이미 있음" 오류가 난다.
-  # 지금은 팀장 계정(kdt13)으로 만들었으므로 비워 둔다
-  admin_users = []
+  # 팀장 계정(kdt13)으로 만들었으므로 kdt13은 넣지 않는다.
+  # JJY, HSM: DR 테스트 기간 동안 파드·노드를 직접 죽이고 되살려야 해서 관리자로 둔다. 테스트가 끝나면 viewer_users로 되돌린다
+  admin_users = ["JJY", "HSM"]
 
   # 파드 ↔ IAM 역할 연결 (EKS Pod Identity)
   pod_identity = {
