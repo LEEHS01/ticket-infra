@@ -17,7 +17,8 @@ terraform {
   }
 }
 
-# 자격 증명: aws configure export-credentials --profile terraform-apply --format powershell | Invoke-Expressionprovider "aws" {
+# 자격 증명: aws configure export-credentials --profile terraform-apply --format powershell | Invoke-Expression
+provider "aws" {
   region = local.region
 
   default_tags {
