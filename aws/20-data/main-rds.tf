@@ -17,6 +17,18 @@ resource "aws_db_parameter_group" "this" {
     value = local.db.parameter_group.require_secure_transport
   }
 
+  parameter {
+    name         = "gtid-mode"
+    value        = local.db.parameter_group.gtid_mode
+    apply_method = "pending-reboot"
+  }
+
+  parameter {
+    name         = "enforce_gtid_consistency"
+    value        = local.db.parameter_group.enforce_gtid_consistency
+    apply_method = "pending-reboot"
+  }
+
   tags = {
     Name = "${local.namespace}-dbparam-${local.db.name}"
   }

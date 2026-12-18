@@ -17,8 +17,7 @@ terraform {
   }
 }
 
-# 자격 증명은 코드에 넣지 않는다. 실행 전에 $env:AWS_PROFILE = "terraform-apply"
-provider "aws" {
+# 자격 증명: aws configure export-credentials --profile terraform-apply --format powershell | Invoke-Expressionprovider "aws" {
   region = local.region
 
   default_tags {

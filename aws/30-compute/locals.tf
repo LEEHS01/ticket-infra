@@ -34,14 +34,14 @@ locals {
 
     role_arn       = data.terraform_remote_state.iam.outputs.iamrole["eks-node"].arn
     ami_type       = "AL2023_x86_64_STANDARD"
-    instance_types = ["t3.medium"]
+    instance_types = ["c7i.large"] # 부하 테스트(2026-12-18): 크레딧 방식(t3) 대신 고정 성능, 2 vCPU / 4GiB
     capacity_type  = "ON_DEMAND"
     disk_size      = 20
 
     scaling_config = {
       desired_size = 2 # 구성도: Worker 01(A), Worker 02(B)
       min_size     = 2
-      max_size     = 3
+      max_size     = 4 # 예매 오픈 때 4대
     }
   }
 

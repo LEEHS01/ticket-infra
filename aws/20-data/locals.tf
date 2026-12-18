@@ -15,13 +15,13 @@ locals {
     data.terraform_remote_state.network.outputs.subnet["app-b"].cidr_block,
   ]
 
-  # 앱 기준: Ticket-main/infra/eks/rds.sh (MySQL 8.4, db.t4g.micro, gp3 20GB, 암호화, TLS 필수)
+  # 앱 기준: Ticket-main/infra/eks/rds.sh (MySQL 8.4, db.t4g.small, gp3 20GB, 암호화, TLS 필수)
   db = {
     name = "main"
 
     engine            = "mysql"
     engine_version    = "8.4"
-    instance_class    = "db.t4g.micro"
+    instance_class    = "db.t4g.small"
     allocated_storage = 20
     storage_type      = "gp3"
     storage_encrypted = true
@@ -41,8 +41,9 @@ locals {
 
     parameter_group = {
       family = "mysql8.4"
-
       require_secure_transport = "1" # 앱 overlay eks-rds의 DB_SSL_MODE=REQUIRED와 맞춘다
+      gtid_mode                = "ON" # DR 팀 요청(DR-76): RDS ↔ Azure GTID 복제
+      enforce_gtid_consistency = "ON" # gtid-mode ON의 필수 조건
     }
 
     allow_access = {
