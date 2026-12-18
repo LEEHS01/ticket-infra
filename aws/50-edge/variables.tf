@@ -19,3 +19,9 @@ variable "alert_email" {
   type        = string
   default     = null
 }
+
+variable "azure_acme_challenge" {
+  description = "Azure 쪽에서 같은 서비스 주소의 인증서를 발급받을 때 쓰는 DNS 검증 값(TXT). Azure 담당이 준다. 비워 두면 레코드를 만들지 않는다"
+  type        = string
+  default     = null
+}

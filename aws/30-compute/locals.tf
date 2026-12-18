@@ -79,8 +79,10 @@ locals {
   # 만들고 고치는 일은 terraform-apply 역할로 한다
   viewer_users = ["HKY", "LHS", "JJY", "HSM", "YYM"]
 
-  # 클러스터 관리자 (IAM 사용자 이름). 팀장 계정으로 배포와 점검을 한다
-  admin_users = ["kdt13"]
+  # 클러스터 관리자로 추가할 IAM 사용자 이름.
+  # 클러스터를 만든(apply 한) 주체는 EKS가 관리자로 자동 등록하므로 여기에 넣지 않는다. 넣으면 "이미 있음" 오류가 난다.
+  # 지금은 팀장 계정(kdt13)으로 만들었으므로 비워 둔다
+  admin_users = []
 
   # 파드 ↔ IAM 역할 연결 (EKS Pod Identity)
   pod_identity = {

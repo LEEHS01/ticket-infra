@@ -56,3 +56,16 @@ PR은 Jira 카드 하나가 끝날 때마다 올린다. 여러 작업을 한 PR�
 - 비밀번호, 액세스 키, 토큰
 - `*.tfvars` (예시는 `*.tfvars.example`로 올린다)
 - `*.tfstate`
+
+## 앱 배포 (AWS)
+
+Terraform은 인프라까지만 만든다. 앱은 `deploy/aws/`의 스크립트로 올린다.
+
+1. 앱 저장소(Ticket)의 루트에서 이미지를 빌드해 ECR에 올린다: `bash <이 저장소>/deploy/aws/build-push.sh`
+2. 이 저장소의 루트에서 배포한다: `bash deploy/aws/apply.sh <이미지 태그> [앱 저장소의 브랜치나 전체 커밋 해시]`
+
+`apply.sh`는 RDS 주소 같은 값을 `terraform output`에서 읽고, DB 계정을 만든 뒤 매니페스트를 적용한다. 비밀번호는 Secrets Manager에서 읽어 넘기며 화면에 출력하지 않는다.
+
+## 주의
+
+같은 상태 파일을 여러 사람이 쓴다. 다른 사람이 적용해 둔 계층에 `terraform destroy`나 다른 브랜치의 `apply`를 실행하면 서비스가 내려간다. 실행 전에 팀장에게 알린다.
