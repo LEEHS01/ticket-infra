@@ -40,8 +40,8 @@ locals {
     ]
 
     parameter_group = {
-      family = "mysql8.4"
-      require_secure_transport = "1" # 앱 overlay eks-rds의 DB_SSL_MODE=REQUIRED와 맞춘다
+      family                   = "mysql8.4"
+      require_secure_transport = "1"  # 앱 overlay eks-rds의 DB_SSL_MODE=REQUIRED와 맞춘다
       gtid_mode                = "ON" # DR 팀 요청(DR-76): RDS ↔ Azure GTID 복제
       enforce_gtid_consistency = "ON" # gtid-mode ON의 필수 조건
     }
@@ -80,5 +80,13 @@ locals {
     name = "ticketing/eks/backend"
 
     recovery_window_in_days = 0 # 실습 환경: destroy 후 같은 이름으로 바로 다시 만들 수 있게
+  }
+
+  s3 = {
+    files = {
+      name            = "files"
+      force_destroy   = true # 실습 환경: destroy 때 객체가 남아 있어도 지운다
+      noncurrent_days = 7    # 이전 버전은 7일 뒤 삭제
+    }
   }
 }

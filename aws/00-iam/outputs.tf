@@ -13,5 +13,9 @@ output "iamrole" {
       name = aws_iam_role.lbc.name
       arn  = aws_iam_role.lbc.arn
     }
+    (local.cloudwatch_agent_role.name) = {
+      name = aws_iam_role.cloudwatch_agent.name
+      arn  = aws_iam_role.cloudwatch_agent.arn
+    }
   }
 }

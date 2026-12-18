@@ -34,3 +34,15 @@ resource "aws_eks_addon" "secrets_store_csi" {
 
   depends_on = [aws_eks_node_group.this]
 }
+
+resource "aws_eks_addon" "cloudwatch_observability" {
+  cluster_name = aws_eks_cluster.this.name
+  addon_name   = local.cloudwatch_observability.name
+
+  pod_identity_association {
+    role_arn        = local.cloudwatch_observability.role_arn
+    service_account = local.cloudwatch_observability.service_account
+  }
+
+  depends_on = [aws_eks_node_group.this, aws_eks_addon.pod_identity_agent]
+}

@@ -56,3 +56,7 @@ data "aws_iam_policy" "ecr_read_only" {
 data "aws_iam_policy" "ssm_core" {
   name = "AmazonSSMManagedInstanceCore"
 }
+
+data "aws_iam_policy" "cloudwatch_agent" {
+  name = "CloudWatchAgentServerPolicy"
+}

@@ -4,7 +4,7 @@ locals {
   owner   = "HwangGyeongYoon"
   region  = "ap-northeast-2"
 
-  namespace = lower("${local.org}-${local.project}") 
+  namespace = lower("${local.org}-${local.project}")
 
   # 팀 규칙: Terraform으로 만드는 모든 IAM 역할에 권한 상한을 넣는다
   permissions_boundary = "arn:aws:iam::034456343414:policy/team-terraform-apply"
@@ -33,5 +33,12 @@ locals {
 
     assume_role_policy = data.aws_iam_policy_document.eks_pod_identity_assume_role.json
     policy_document    = file("${path.module}/policies/aws-load-balancer-controller.json") # 공식 저장소 iam_policy.json
+  }
+
+  cloudwatch_agent_role = {
+    name = "cloudwatch-agent"
+
+    assume_role_policy = data.aws_iam_policy_document.eks_pod_identity_assume_role.json
+    policy_arn         = data.aws_iam_policy.cloudwatch_agent.arn
   }
 }

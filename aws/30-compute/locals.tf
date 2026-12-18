@@ -27,6 +27,10 @@ locals {
     bootstrap_cluster_creator_admin_permissions = true # 만든 사람(terraform-apply 역할)에게 관리자 권한 → 역할을 쓰는 팀원 모두 kubectl 가능
 
     service_ipv4_cidr = "172.20.0.0/16" # VPC 10.0.0.0/16, Azure 172.16.0.0/16 과 겹치지 않게 직접 지정
+
+    # api: 요청 기록, audit: 누가 무엇을 바꿨나, authenticator: IAM 인증. scheduler·controllerManager는 양이 많아 뺀다
+    enabled_cluster_log_types = ["api", "audit", "authenticator"]
+    log_retention_in_days     = 7
   }
 
   node_group = {
@@ -56,6 +60,17 @@ locals {
       configuration_values = jsonencode({ "secrets-store-csi-driver" = { syncSecret = { enabled = true } } }) # 앱 infra/eks/secrets-manager.sh 와 같은 설정
     }
   }
+
+  # Container Insights. 노드·파드 지표와 컨테이너 로그를 CloudWatch로 보낸다 (지표 건수만큼 과금된다)
+  cloudwatch_observability = {
+    name            = "amazon-cloudwatch-observability"
+    service_account = "cloudwatch-agent"
+    role_arn        = data.terraform_remote_state.iam.outputs.iamrole["cloudwatch-agent"].arn
+  }
+
+  # 콘솔과 kubectl로 클러스터 안을 조회만 하는 사람 (IAM 사용자 이름). 비밀 값은 볼 수 없다.
+  # 만들고 고치는 일은 terraform-apply 역할로 한다
+  viewer_users = ["kdt13", "HKY", "LHS", "JJY", "HSM", "YYM"]
 
   # 파드 ↔ IAM 역할 연결 (EKS Pod Identity)
   pod_identity = {

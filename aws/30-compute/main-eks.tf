@@ -1,3 +1,13 @@
+# EKS가 로그 그룹을 스스로 만들면 보존 기간이 무기한이 된다. 같은 이름으로 먼저 만들어 둔다
+resource "aws_cloudwatch_log_group" "eks" {
+  name              = "/aws/eks/${local.namespace}-eks-${local.eks.name}/cluster"
+  retention_in_days = local.eks.log_retention_in_days
+
+  tags = {
+    Name = "${local.namespace}-logs-eks-${local.eks.name}"
+  }
+}
+
 resource "aws_eks_cluster" "this" {
   name = "${local.namespace}-eks-${local.eks.name}"
 
@@ -18,6 +28,11 @@ resource "aws_eks_cluster" "this" {
   kubernetes_network_config {
     service_ipv4_cidr = local.eks.service_ipv4_cidr
   }
+
+  # 제어 영역 로그 → CloudWatch Logs. 로그 그룹을 먼저 만들어 보존 기간을 정한다
+  enabled_cluster_log_types = local.eks.enabled_cluster_log_types
+
+  depends_on = [aws_cloudwatch_log_group.eks]
 
   tags = {
     Name = "${local.namespace}-eks-${local.eks.name}"

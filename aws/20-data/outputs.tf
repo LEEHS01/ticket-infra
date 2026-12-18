@@ -29,3 +29,13 @@ output "secret" {
     }
   }
 }
+
+# 60-sync에서 읽는다
+output "s3" {
+  value = {
+    (local.s3.files.name) = {
+      bucket = aws_s3_bucket.files.bucket
+      arn    = aws_s3_bucket.files.arn
+    }
+  }
+}

@@ -35,3 +35,16 @@ output "natgw" {
     (local.natgw.name) = { id = aws_nat_gateway.this.id }
   }
 }
+
+# 15-vpn에서 읽는다: Azure에서 오는 접속을 엔드포인트 보안 그룹에 허용할 때 쓴다
+output "vpce" {
+  value = {
+    (local.vpce.secretsmanager.name) = {
+      id                = aws_vpc_endpoint.secretsmanager.id
+      security_group_id = aws_security_group.vpce.id
+    }
+    (local.vpce.s3.name) = {
+      id = aws_vpc_endpoint.s3.id
+    }
+  }
+}
