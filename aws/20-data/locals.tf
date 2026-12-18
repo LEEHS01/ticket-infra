@@ -89,4 +89,9 @@ locals {
       noncurrent_days = 7    # 이전 버전은 7일 뒤 삭제
     }
   }
+
+  replication = {
+    username    = "repl_azure"
+    secret_name = "ticketing/dr/replication"
+  }
 }

@@ -39,3 +39,11 @@ output "s3" {
     }
   }
 }
+
+# deploy/aws/init-replication.sh 에서 읽는다
+output "replication" {
+  value = {
+    username    = local.replication.username
+    secret_name = aws_secretsmanager_secret.replication.name
+  }
+}
